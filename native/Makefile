@@ -9,7 +9,7 @@ CFLAGS := -arch x86_64 -isysroot $(SDK) -mmacosx-version-min=10.15 -O2 -g -Wall 
 # main executable (AppKit does one during window setup) reads 0x180000000+
 # and the game dies with SIGSEGV right after entering main.
 NO_HUGE := $(shell printf 'int main(void){return 0;}\n' | $(CLANG) -arch x86_64 -isysroot $(SDK) -x c - -Wl,-no_huge -o /dev/null >/dev/null 2>&1 && echo ,-no_huge)
-LDFLAGS := -Wl,-no_pie,-pagezero_size,0x1000,-segaddr,__TEXT,0x100000000,-segaddr,__LEGACY,0x1000,-segprot,__LEGACY,rwx,rwx,-segaddr,__LINKEDIT,0x110000000$(NO_HUGE)
+LDFLAGS := -Wl,-no_pie,-pagezero_size,0x1000,-segalign,0x1000,-segaddr,__TEXT,0x100000000,-segaddr,__LEGACY,0x1000,-segprot,__LEGACY,rwx,rwx,-segaddr,__LINKEDIT,0x110000000$(NO_HUGE)
 
 .PHONY: all clean run
 
